@@ -30,8 +30,20 @@ jobs:
       - name: 构建项目
         run: pnpm run --if-present build
 
-      - name: 部署到Cloudflare Workers
+      # Production
+      - name: 部署到Cloudflare Workers(生产环境)
+        if: github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      # Preview
+      - name: 部署到Cloudflare Workers(预览环境)
+        if: github.ref == 'refs/heads/dev'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: preview --name dev
