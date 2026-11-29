@@ -3,6 +3,7 @@ name: Deploy Cloudflare Worker
 on:
   push:
     branches:
+      - dev
       - main
   workflow_dispatch:
 
