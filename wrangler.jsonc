@@ -1,30 +1,49 @@
 {
   // Cloudflare Workers config. Hono runs natively here (no OpenNext adapter).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cut",
+  "name": "cut-worker",
   "main": "src/worker.ts",
-  "compatibility_date": "2024-12-30",
+  "compatibility_date": "2026-11-30",
+
   // nodejs_compat powers node:crypto (password hashing) and AsyncLocalStorage
   // (Hono context storage, used to read the KV binding from lib/store).
   "compatibility_flags": ["nodejs_compat"],
+
   // Build the Tailwind CSS before bundling/deploying, so public/assets/styles.css
   // exists for the assets upload below. Runs on `wrangler dev` and `wrangler
   // deploy` — including the "Deploy to Cloudflare" button's deploy step.
   "build": {
     "command": "pnpm build:css"
   },
+
   // Static files (built CSS, client JS, icons) — served before the Worker.
   "assets": {
     "directory": "./public"
   },
-  // Native storage. No "id" → the deploy button (and `wrangler dev`) auto-create
-  // the namespace and fill it in. Cut reads this binding via the request env.
+
+  // Production 配置
+  "vars": {
+    "ENVIRONMENT": "production"
+  },
+
   "kv_namespaces": [
     {
-      "binding": "CUT_KV"
+      "binding": "cut-worker-main",
+      "id": "7b388a51e48243b38b37d34b66f0c7b7"
     }
-  ]
-  // The only secret needed on Cloudflare is ADMIN_PASSWORD — the deploy button
-  // prompts for it from .dev.vars.example. No Upstash here: storage is the
-  // native KV namespace above, which never archives (so no keepalive cron).
+  ],
+
+  // Preview 配置
+  "previews": {
+    "vars": {
+      "ENVIRONMENT": "preview"
+    },
+
+    "kv_namespaces": [
+      {
+        "binding": "cut-worker-dev",
+        "id": "134d8a108f374189865e688185a793e5"
+      }
+    ]
+  }
 }
