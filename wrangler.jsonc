@@ -26,24 +26,41 @@
     "ENVIRONMENT": "production"
   },
 
-  "kv_namespaces": [
+  // ===== Worker URL：关闭 workers.dev 的生产和预览地址 =====
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // ===== 自定义域：生产和预览（预览地址是 <preview名>.cnn.qeeu.top）=====
+  "routes": [
     {
-      "binding": "cut-worker-main",
-      "id": "7b388a51e48243b38b37d34b66f0c7b7"
+      "pattern": "qeeu.cn",
+      "custom_domain": true,
+      "previews_enabled": true
     }
   ],
 
-  // Preview 配置
+  // ===== 可观察性：日志、跟踪各 100%，开启问题 =====
+  "observability": {
+    "logs":   { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 1 },
+    "issues": { "enabled": true }
+  },
+
+  // ===== Production =====
+  "vars": {
+    "ENVIRONMENT": "production"
+  },
+  "kv_namespaces": [
+    { "binding": "CUT_KV", "id": "7b388a51e48243b38b37d34b66f0c7b7" }
+  ],
+
+  // ===== Preview =====
   "previews": {
     "vars": {
       "ENVIRONMENT": "preview"
     },
-
     "kv_namespaces": [
-      {
-        "binding": "cut-worker-dev",
-        "id": "134d8a108f374189865e688185a793e5"
-      }
+      { "binding": "CUT_KV", "id": "134d8a108f374189865e688185a793e5" }
     ]
   }
 }
