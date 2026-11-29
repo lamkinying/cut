@@ -3,7 +3,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cut-worker",
   "main": "src/worker.ts",
-  "compatibility_date": "2026-11-30",
+  "compatibility_date": "2026-11-29",
 
   // nodejs_compat powers node:crypto (password hashing) and AsyncLocalStorage
   // (Hono context storage, used to read the KV binding from lib/store).
